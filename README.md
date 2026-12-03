@@ -2,6 +2,20 @@
 
 Spotinamp-Retro is a Winamp-inspired Spicetify theme by DNar for Spotify on Windows. Browse your queue, watch the audio visualizer, or pop out the mini-player. Open the player settings to switch skins.
 
+![Serial Experiments Lain player with its floating visualizer and playback controls](docs/screenshots/lain.png)
+
+## Skin gallery
+
+Select a skin to see the player and its matching mini-player at full size.
+
+| Serial Experiments Lain | Chobits |
+| --- | --- |
+| [![Lain player and mini-player](docs/screenshots/lain.png)](docs/screenshots/lain.png) | [![Chobits player and mini-player](docs/screenshots/chobits.png)](docs/screenshots/chobits.png) |
+| **Evangelion · Rei** | **Evangelion · Asuka** |
+| [![Rei player and EVA-00 widget](docs/screenshots/rei.png)](docs/screenshots/rei.png) | [![Asuka player and EVA-02 widget](docs/screenshots/asuka.png)](docs/screenshots/asuka.png) |
+| **Elfen Lied** | |
+| [![Elfen Lied player and vintage radio widget](docs/screenshots/elfen.png)](docs/screenshots/elfen.png) | |
+
 ## Install on Windows
 
 1. Open Spotify and sign in once.
