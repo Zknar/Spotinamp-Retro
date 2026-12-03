@@ -71,12 +71,14 @@ if not exist "%APPDATA%\spicetify\config-xpui.ini" (
 
 "%spicetify%" config current_theme Spotinamp-Retro color_scheme Wired inject_css 1 replace_colors 1 inject_theme_js 1
 if errorlevel 1 goto :failed
+powershell -NoProfile -Command "$exe=Join-Path $env:themeTarget 'Spotinamp-Retro.exe'; Get-Process -Name Spotinamp-Retro -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } | ForEach-Object { $_.Kill(); $_.WaitForExit() }"
 set "framework=%WINDIR%\Microsoft.NET\Framework\v4.0.30319"
 "%framework%\csc.exe" /nologo /target:winexe /out:"%themeTarget%\Spotinamp-Retro.exe" /reference:"%framework%\WPF\UIAutomationClient.dll" /reference:"%framework%\WPF\UIAutomationTypes.dll" /reference:"%framework%\WPF\WindowsBase.dll" "%~dp0WiredWindow.cs"
 if errorlevel 1 goto :failed
-start "" "%themeTarget%\Spotinamp-Retro.exe" --watch
 "%spicetify%" backup apply
 if errorlevel 1 goto :failed
+
+start "" "%themeTarget%\Spotinamp-Retro.exe" --watch
 
 :: 3. Create Desktop shortcut "Spotinamp-Retro" with the custom icon
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $ws = New-Object -ComObject WScript.Shell; $desk = [Environment]::GetFolderPath('Desktop'); $lnk = $ws.CreateShortcut((Join-Path $desk 'Spotinamp-Retro.lnk')); $lnk.TargetPath = Join-Path $env:themeTarget 'Spotinamp-Retro.exe'; $lnk.Arguments = [char]34 + (Get-Command $env:spicetify).Source + [char]34; $lnk.WorkingDirectory = Join-Path $env:APPDATA 'Spotify'; $lnk.IconLocation = (Join-Path $env:APPDATA 'spicetify\Themes\Spotinamp-Retro\spotinamp-retro.ico') + ',0'; $lnk.Description = 'Spotinamp-Retro by DNar'; $lnk.Save()"
