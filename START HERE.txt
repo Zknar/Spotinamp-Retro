@@ -3,8 +3,7 @@ Spotinamp-Retro · by DNar · УСТАНОВКА НА WINDOWS
 1. Убедитесь, что у вас установлен обычный настольный Spotify
    с сайта https://www.spotify.com/download/windows/ (подойдёт Spotify Free).
    Откройте Spotify и войдите в аккаунт хотя бы один раз.
-   Версия Spotify из Microsoft Store не поддерживается Spicetify —
-   установщик автоматически проверит это и предупредит, если нужно.
+   Для версии из Microsoft Store также требуется хотя бы один вход в Spotify.
 
 2. Распакуйте весь ZIP в одну папку и запустите двойным щелчком:
    Install Spotinamp-Retro.cmd

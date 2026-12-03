@@ -13,7 +13,12 @@ for %%F in (color.ini user.css theme.js Tiny5-OFL.txt spotinamp-retro.ico) do (
 )
 
 :: 1. Check Desktop Spotify vs Microsoft Store Spotify
-if not exist "%spotifyExe%" goto :checkStoreSpotify
+@REM Check the current user's Microsoft Store installation as well.
+if not exist "%spotifyExe%" (
+    powershell -NoProfile -Command "if (Get-AppxPackage -Name SpotifyAB.SpotifyMusic) { exit 0 }; exit 1"
+    if errorlevel 1 goto :needSpotify
+    set "spotifyPrefs=%LOCALAPPDATA%\Packages\SpotifyAB.SpotifyMusic_zpdnekdrzrea0\LocalState\Spotify\prefs"
+)
 if not exist "%spotifyPrefs%" goto :needSpotifyLogin
 
 :: 2. Locate Spicetify (or offer to install it)
@@ -108,19 +113,7 @@ for /d %%D in ("%LOCALAPPDATA%\Microsoft\WinGet\Packages\Spicetify.Spicetify_*")
 )
 exit /b 1
 
-:checkStoreSpotify
-set "isStore="
-for /d %%D in ("%LOCALAPPDATA%\Packages\SpotifyAB.SpotifyMusic_*") do set "isStore=1"
-if defined isStore (
-    echo.
-    echo Microsoft Store version of Spotify was detected.
-    echo Spicetify does not support the Microsoft Store version.
-    echo.
-    echo Please uninstall Spotify from Microsoft Store, install the standard
-    echo Desktop version from https://www.spotify.com/download/windows/ ,
-    echo open it and sign in once, then run this installer again.
-    goto :error
-)
+:needSpotify
 echo.
 echo Desktop Spotify was not found at "%spotifyExe%".
 echo Please install it from https://www.spotify.com/download/windows/ ,
