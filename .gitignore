@@ -1,0 +1,5 @@
+*.exe
+*.zip
+/dist/
+Thumbs.db
+Desktop.ini

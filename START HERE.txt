@@ -1,0 +1,58 @@
+Spotinamp-Retro · by DNar · УСТАНОВКА НА WINDOWS
+
+1. Убедитесь, что у вас установлен обычный настольный Spotify
+   с сайта https://www.spotify.com/download/windows/ (подойдёт Spotify Free).
+   Откройте Spotify и войдите в аккаунт хотя бы один раз.
+   Версия Spotify из Microsoft Store не поддерживается Spicetify —
+   установщик автоматически проверит это и предупредит, если нужно.
+
+2. Распакуйте весь ZIP в одну папку и запустите двойным щелчком:
+   Install Spotinamp-Retro.cmd
+
+   Если Spicetify ещё не установлен, скрипт предложит установить
+   официальный Spicetify автоматически — нажмите Y.
+   После этого тема сразу применится, а на Рабочем столе появится
+   ярлык «Spotinamp-Retro» с фирменной иконкой.
+
+3. Откройте ярлык «Spotinamp-Retro» (или Spotify), если плеер
+   не перезапустился сам.
+
+ПРОЗРАЧНОСТЬ И БЕЗОПАСНОСТЬ
+
+В архиве нет никаких .exe-файлов. Все скрипты (.cmd) и файлы темы
+(color.ini, user.css, theme.js) — обычный текст, их можно открыть
+в Блокноте и проверить перед запуском. Права администратора не нужны.
+
+КАК УСТАНОВИТЬ ВРУЧНУЮ (БЕЗ СКРИПТА)
+
+1. Установите Spicetify: https://spicetify.app/docs/getting-started
+   (например, в PowerShell: winget install --id Spicetify.Spicetify --exact)
+2. Скопируйте папку Spotinamp-Retro в %APPDATA%\spicetify\Themes
+   (вставьте этот путь в адресную строку Проводника).
+3. Откройте новый PowerShell и выполните две команды:
+
+   spicetify config current_theme Spotinamp-Retro color_scheme Wired inject_css 1 replace_colors 1 inject_theme_js 1
+   spicetify backup apply
+
+КАК ВЕРНУТЬ ОБЫЧНЫЙ SPOTIFY
+
+Запустите Uninstall Spotinamp-Retro.cmd и подтвердите нажатием Y.
+Это вернёт стандартный Spotify, удалит тему и ярлык с Рабочего стола.
+Либо выполните вручную в PowerShell: spicetify restore.
+
+ПОСЛЕ ОБНОВЛЕНИЯ SPOTIFY
+
+Если после очередного обновления Spotify тема пропала, просто
+запустите Install Spotinamp-Retro.cmd ещё раз (или выполните в PowerShell
+команду spicetify backup apply). Если Spicetify сообщает о
+несовместимости, обновите его:
+
+winget upgrade --id Spicetify.Spicetify --exact
+
+и снова примените тему.
+
+АВТОРЫ
+
+Spotinamp-Retro — by DNar.
+Исходный Winamp-скин — Nasgaroth (2002–2003).
+Лицензия шрифта Tiny5 лежит в Spotinamp-Retro\Tiny5-OFL.txt.
