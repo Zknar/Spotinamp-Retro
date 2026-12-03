@@ -1,18 +1,18 @@
 # Spotinamp-Retro
 
-Тема DNar для настольного Spotify на Windows. Интерфейс в стиле Winamp объединяет визуализатор, очередь треков и плавающий мини-плеер. В настройках можно переключать оформление.
+Spotinamp-Retro is a Winamp-inspired Spicetify theme by DNar for Spotify on Windows. Browse your queue, watch the audio visualizer, or pop out the mini-player. Open the player settings to switch skins.
 
-## Установка
+## Install on Windows
 
-1. Установите [настольный Spotify для Windows](https://www.spotify.com/download/windows/) и войдите в аккаунт.
-2. Скачайте репозиторий через **Code → Download ZIP** и полностью распакуйте архив.
-3. Откройте папку с этим README и запустите `Install Spotinamp-Retro.cmd`. Если потребуется Spicetify, установщик предложит его установить.
-4. Запустите плеер через ярлык **Spotinamp-Retro** на рабочем столе.
+1. Open Spotify and sign in once.
+2. Download [Spotinamp-Retro.zip](https://github.com/Zknar/Spotinamp-Retro/releases/download/v0.1.0-beta/Spotinamp-Retro.zip) and extract the entire archive.
+3. Run `Install Spotinamp-Retro.cmd`. If you need Spicetify, the installer will offer to install it.
+4. Launch Spotify from the **Spotinamp-Retro** desktop shortcut. Use this shortcut if you installed Spotify from the Microsoft Store.
 
-Чтобы вернуть обычный Spotify, запустите `Uninstall Spotinamp-Retro.cmd`. Ручная установка и восстановление после обновления описаны в [инструкции](START%20HERE.txt).
+To restore the standard player, run `Uninstall Spotinamp-Retro.cmd`. The [Windows installation guide](START%20HERE.txt) also covers manual installation and recovery after a Spotify update.
 
-## Исходники и авторы
+## Source and credits
 
-Файлы темы находятся в [Spotinamp-Retro](Spotinamp-Retro/). Установщик собирает Windows-утилиту для мини-плеера из [WiredWindow.cs](WiredWindow.cs).
+The [theme folder](Spotinamp-Retro/) contains the styles and player controls. The installer builds the Windows mini-player helper from [WiredWindow.cs](WiredWindow.cs).
 
-Автор исходного Winamp-скина — Nasgaroth (2002–2003). [Лицензия шрифта Tiny5](Spotinamp-Retro/Tiny5-OFL.txt).
+Original Winamp skin by Nasgaroth (2002–2003). Tiny5 is distributed under the [SIL Open Font License](Spotinamp-Retro/Tiny5-OFL.txt).
