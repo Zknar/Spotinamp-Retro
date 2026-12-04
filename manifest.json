@@ -1,0 +1,23 @@
+{
+  "name": "Spotinamp-Retro",
+  "description": "Winamp-inspired Spotify player with five anime skins and an audio visualizer. The floating Windows mini-player requires the installer linked in the README.",
+  "preview": "docs/screenshots/lain.png",
+  "readme": "README.md",
+  "usercss": "Spotinamp-Retro/user.css",
+  "schemes": "Spotinamp-Retro/color.ini",
+  "include": [
+    "https://cdn.jsdelivr.net/gh/Zknar/Spotinamp-Retro@3218bec/Spotinamp-Retro/theme.js"
+  ],
+  "authors": [
+    {
+      "name": "DNar",
+      "url": "https://github.com/Zknar"
+    }
+  ],
+  "tags": [
+    "winamp",
+    "retro",
+    "anime",
+    "visualizer"
+  ]
+}
