@@ -2,6 +2,8 @@ name: Linux package
 on: [workflow_dispatch, push]
 jobs:
   ubuntu:
+    env:
+      GH_TOKEN: ${{ github.token }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +20,9 @@ jobs:
           package=$(awk '/^Filename: .*spotify-client_/ {print $2; exit}' "$RUNNER_TEMP/Packages")
           curl -fL "https://repository.spotify.com/$package" -o "$RUNNER_TEMP/spotify.deb"
           dpkg-deb -x "$RUNNER_TEMP/spotify.deb" "$RUNNER_TEMP/client"
-          curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh -s -- --no-marketplace
+          mkdir -p "$HOME/.spicetify"
+          gh release download --repo spicetify/cli --pattern '*-linux-amd64.tar.gz' --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP"/spicetify-*-linux-amd64.tar.gz -C "$HOME/.spicetify"
           echo "$HOME/.spicetify" >> "$GITHUB_PATH"
           mkdir -p "$HOME/.config/spotify"
           touch "$HOME/.config/spotify/prefs"
@@ -38,3 +42,4 @@ jobs:
         with:
           name: linux-release
           path: Spotinamp-Retro-linux.tar.gz
+
