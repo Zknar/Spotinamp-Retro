@@ -1,0 +1,40 @@
+name: Linux package
+on: [workflow_dispatch, push]
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the Linux theme
+        run: |
+          mkdir -p build/Spotinamp-Retro
+          cp -r Spotinamp-Retro install-linux.sh README.md build/Spotinamp-Retro/
+          chmod +x build/Spotinamp-Retro/install-linux.sh
+          tar -C build -czf Spotinamp-Retro-linux.tar.gz Spotinamp-Retro
+      - name: Install Spotify and Spicetify in a temporary profile
+        run: |
+          set -eo pipefail
+          curl -fsSL https://repository.spotify.com/dists/stable/non-free/binary-amd64/Packages.gz | gzip -dc > "$RUNNER_TEMP/Packages"
+          package=$(awk '/^Filename: .*spotify-client_/ {print $2; exit}' "$RUNNER_TEMP/Packages")
+          curl -fL "https://repository.spotify.com/$package" -o "$RUNNER_TEMP/spotify.deb"
+          dpkg-deb -x "$RUNNER_TEMP/spotify.deb" "$RUNNER_TEMP/client"
+          curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh -s -- --no-marketplace
+          echo "$HOME/.spicetify" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/.config/spotify"
+          touch "$HOME/.config/spotify/prefs"
+          "$HOME/.spicetify/spicetify" config spotify_path "$RUNNER_TEMP/client/usr/share/spotify" prefs_path "$HOME/.config/spotify/prefs"
+      - name: Verify installation and removal from the release archive
+        run: |
+          cd "$RUNNER_TEMP"
+          tar -xzf "$GITHUB_WORKSPACE/Spotinamp-Retro-linux.tar.gz"
+          cd Spotinamp-Retro
+          node --check Spotinamp-Retro/theme.js
+          ./install-linux.sh
+          test "$(spicetify config current_theme)" = Spotinamp-Retro
+          grep -rlq 'documentPictureInPicture' "$RUNNER_TEMP/client/usr/share/spotify/Apps/xpui"
+          ./install-linux.sh uninstall
+          test "$(spicetify config current_theme)" != Spotinamp-Retro
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          path: Spotinamp-Retro-linux.tar.gz

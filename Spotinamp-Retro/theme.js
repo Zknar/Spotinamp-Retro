@@ -72,6 +72,14 @@
     deck.append(el);
     return el;
   }
+  const asguName="Автоматическая Система Государственного Управления";
+  const terminalTitle=part("span",18,12,266,62);
+  terminalTitle.className="asgu-title";
+  terminalTitle.textContent=asguName;
+  const crtGlass=document.createElement("span");
+  crtGlass.className="asgu-glass";
+  crtGlass.setAttribute("aria-hidden","true");
+  deck.append(crtGlass);
   const credit=part("span",7,438,145,24);
   credit.className="wired-credit";
   credit.textContent="by DNar";
@@ -166,6 +174,10 @@
       Object.assign(slider,{type:"range",className:"band",min:-12,max:12,step:0.5,value:band.gain});
       const artwork=()=>{slider.style.backgroundPositionX=(Math.round((Number(slider.value)+12)*27/24)*100/27)+"%";};
       artwork();
+      const frequency=part("span",slots[i]-4,409,34,26);
+      frequency.className="asgu-frequency";
+      const [number,unit]=slider.dataset.label.split(" ");
+      frequency.textContent=number.replace(".",",")+"\n"+(unit==="Hz"?"Гц":"кГц");
       slider.updateArtwork=artwork;
       slider.oninput=()=>{artwork();eq.setFilterGain(band.key,Number(slider.value));};
       sliders.set(band.key,slider);
@@ -302,10 +314,22 @@
   let widgetWindow=null;
   function paint(){
     if(!widgetWindow && (document.hidden||deck.classList.contains("library-expanded")))return;
-    const eva=["rei","asuka"].includes(stage.dataset.style);
+    const eva=["rei","asuka","asgu","mermaid"].includes(stage.dataset.style);
+    const mermaid=stage.dataset.style==="mermaid";
     const elfen=stage.dataset.style==="elfen";
     const pink=stage.dataset.style==="chobits";
-    ctx.fillStyle=elfen?"#201319":pink?"#392b34":"#04091c";ctx.fillRect(0,0,240,120);
+    ctx.fillStyle=mermaid?"#061f2b":stage.dataset.style==="asgu"?"#14201d":elfen?"#201319":pink?"#392b34":"#04091c";ctx.fillRect(0,0,240,120);
+    if(mermaid && modeId!==3){
+      ctx.save();
+      ctx.strokeStyle="#21515c";
+      ctx.lineWidth=1;
+      for(const radius of [28,56,84,112]){
+        ctx.beginPath();
+        ctx.arc(120,120,radius,Math.PI,2*Math.PI);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     if(elfen){
       ctx.fillStyle="#c7a773";
       ctx.fillRect(8,108,224,1);
@@ -395,7 +419,7 @@
   settings.setAttribute("aria-labelledby","wired-settings-title");
   settings.innerHTML=`<div class="wired-brand"><img class="wired-brand-icon" alt="" width="30" height="30"><div><strong>Spotinamp-Retro</strong><span>by DNar</span></div></div><h2 id="wired-settings-title"></h2>
     <label><span></span><select><option value="ru">Русский</option><option value="en">English</option></select></label>
-    <label><span id="wired-style-label"></span><select id="wired-style"><option value="lain"></option><option value="chobits"></option><option value="rei"></option><option value="asuka"></option><option value="elfen"></option></select></label>
+    <label><span id="wired-style-label"></span><select id="wired-style"><option value="lain"></option><option value="chobits"></option><option value="rei"></option><option value="asuka"></option><option value="elfen"></option><option value="asgu"></option><option value="mermaid"></option></select></label>
     <label for="wired-hex"></label><div id="wired-wheel" aria-hidden="true"><i></i></div>
     <label><span id="wired-bright-label"></span><input id="wired-bright" type="range" min="0" max="100" step="0.1"></label>
     <label>HEX <input id="wired-hex" maxlength="7" spellcheck="false"></label>
@@ -431,7 +455,7 @@
   const colorKey=()=>styleMenu.value==="lain"?"wired-hsv":`wired-${styleMenu.value}-hsv`;
   let hue,sat,value,custom;
   function loadColor(){
-    const palettes={elfen:[347,.57,.76],chobits:[340,0.38,0.69],rei:[190,0.51,0.88],asuka:[14,0.77,0.98]};
+    const palettes={mermaid:[174,.55,.89],asgu:[39,.64,.93],elfen:[347,.57,.76],chobits:[340,0.38,0.69],rei:[190,0.51,0.88],asuka:[14,0.77,0.98]};
     const legacy=Number(localStorage.getItem("wired-hue") ?? 225);
     custom=styleMenu.value==="lain" && Number.isFinite(legacy) && legacy!==225;
     [hue,sat,value]=palettes[styleMenu.value] ?? [custom?legacy:225,1,1];
@@ -451,6 +475,7 @@
     widgetPalette.panel.dataset.style=styleMenu.value;
     widgetPalette.panel.style.filter=stage.style.filter;
     widgetPalette.panel.style.setProperty("--accent",hex.value);
+    widgetPalette.panel.style.setProperty("--opera-cover",["asgu","mermaid"].includes(styleMenu.value)?getComputedStyle(stage).getPropertyValue("--scene"):"none");
     widgetPalette.panel.style.setProperty("--chi",getComputedStyle(stage).getPropertyValue("--chi"));
   }
   function renderColor(){
@@ -521,6 +546,8 @@
     styleMenu.options[0].textContent=language==="en"?"Lain":"Лейн";
     styleMenu.options[1].textContent=language==="en"?"Chobits":"Чобиты";
     styleMenu.options[2].textContent=language==="en"?"Evangelion · Rei":"Евангелион · Рей";
+    styleMenu.options[6].textContent=language==="en"?"The Little Mermaid · Victor Argonov":"Русалочка · Виктор Аргонов";
+    styleMenu.options[5].textContent=language==="en"?"2032 · The Legend of the Unfulfilled Future":"2032 · Легенда о несбывшемся грядущем";
     styleMenu.options[4].textContent=language==="en"?"Elfen Lied":"Эльфен Лид";
     styleMenu.options[3].textContent=language==="en"?"Evangelion · Asuka":"Евангелион · Аска";
     settings.querySelector("label[for]").textContent=t("Цвет темы");
@@ -613,6 +640,35 @@
         main:is([data-style=rei],[data-style=asuka]) button:hover{background:color-mix(in srgb,var(--accent) 40%,#101418)}
         main:is([data-style=rei],[data-style=asuka]) button:active{box-shadow:inset 0 1px 3px #000}
         main:is([data-style=rei],[data-style=asuka]) time{color:color-mix(in srgb,var(--accent) 65%,white)}
+        main[data-style=mermaid]{padding:34px 6px 4px 26%;background:linear-gradient(90deg,transparent,#071f2c 75%),var(--opera-cover) left center/auto 100% no-repeat #071f2c;color:#d4f6ec;border-top:2px solid var(--accent)}
+        main[data-style=mermaid] canvas{border:1px solid #589295;border-radius:12px 3px}
+        main[data-style=mermaid] footer{margin-left:-35%;background:#092634;border-top:1px solid #76b6af}
+        main[data-style=mermaid] :is(button,.widget-mode){background:#164251;color:#d4f6ec;border:1px solid #56838a;border-radius:5px}
+        main[data-style=asgu]{padding:34px 5px 4px 24%;background:var(--opera-cover) 43% center/cover #271f2c;color:#f3dfb2;border-top:3px solid #af4638}
+        main[data-style=asgu]::before{content:attr(data-terminal);position:absolute;top:3px;left:6px;right:102px;background:#271f2c;color:#ffe2af;font:600 11px/13px Consolas,monospace}
+        main[data-style=asgu]::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:100;box-sizing:border-box;border-radius:inherit;
+  background-image:
+    linear-gradient(180deg,transparent 0%,#defbd610 48%,#cfedbe19 72%,transparent 100%),
+    repeating-linear-gradient(0deg,#08051050 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,#ff50451a 0 1px,#75ff8321 1px 2px,#518cff20 2px 3px),
+    radial-gradient(ellipse at 50% 48%,transparent 53%,#130e1659 83%,#090710c7 100%),
+    radial-gradient(ellipse at 30% -24%,#e8ffea28,transparent 60%);
+  background-size:100% 18%,auto,auto,auto,auto;
+  background-repeat:no-repeat,repeat,repeat,no-repeat,no-repeat;
+  background-position:0 -25%,0 0,0 0,center,center;
+  box-shadow:inset 0 0 0 2px #100f13,inset 0 0 0 4px #302a2b99,inset 0 0 18px 5px #0e0c138c;
+  border-radius:inherit;}
+main[data-style=asgu]{border-radius:10px;overflow:hidden}
+@keyframes asgu-sweep{
+  from{background-position:0 -25%,0 0,0 0,center,center}
+  to{background-position:0 125%,0 0,0 0,center,center}
+}
+@media(prefers-reduced-motion:no-preference){
+  main[data-style=asgu]::after{animation:asgu-sweep 9s linear infinite}
+}
+
+        main[data-style=asgu] canvas{border:1px solid #cb9a71}main[data-style=asgu] footer{margin-left:-29%;background:#2a202a;color:#ffe2af;border-top:2px solid #d95538}
+        main[data-style=asgu] :is(button,.widget-mode){background:#35423a;color:#fff0c9;border:1px solid #a59572}
         main[data-style=elfen]{
           --brass:#c6a371;--wood:repeating-linear-gradient(3deg,#402825 0 2px,#442c29 3px 5px,#3c2525 6px 9px);
           padding:44px 12px 10px;gap:7px;border:3px ridge #8e654d;border-radius:12px;
@@ -650,6 +706,7 @@
       screen.width=monitor.width;
       screen.height=monitor.height;
       const panel=doc.createElement("main");
+      panel.dataset.terminal=asguName;
       panel.style.cursor="grab";
       panel.style.touchAction="none";
       let drag=null;

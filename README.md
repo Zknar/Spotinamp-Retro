@@ -1,6 +1,6 @@
 # Spotinamp-Retro
 
-Spotinamp-Retro is a Winamp-inspired Spicetify theme by DNar for Spotify on Windows. Browse your queue, watch the audio visualizer, or pop out the mini-player. Open the player settings to switch skins.
+Spotinamp-Retro is a Winamp-inspired Spicetify theme by DNar for Spotify on Windows and Linux. Browse your queue, watch the audio visualizer, or pop out the mini-player. Open the player settings to switch skins.
 
 ![Serial Experiments Lain player with its floating visualizer and playback controls](docs/screenshots/lain.png)
 
@@ -15,6 +15,18 @@ Select a skin to see the player and its matching mini-player at full size.
 | [![Rei player and EVA-00 widget](docs/screenshots/rei.png)](docs/screenshots/rei.png) | [![Asuka player and EVA-02 widget](docs/screenshots/asuka.png)](docs/screenshots/asuka.png) |
 | **Elfen Lied** | |
 | [![Elfen Lied player and vintage radio widget](docs/screenshots/elfen.png)](docs/screenshots/elfen.png) | |
+
+## Install on Linux
+
+Use the native Spotify desktop client and a working [Spicetify installation](https://spicetify.app/docs/getting-started/). Open Spotify once and close it. Download the [Linux archive](https://github.com/Zknar/Spotinamp-Retro/releases/download/v0.2.0-linux-beta/Spotinamp-Retro-linux.tar.gz), then run the following as your desktop user.
+
+```bash
+tar -xzf Spotinamp-Retro-linux.tar.gz
+cd Spotinamp-Retro
+./install-linux.sh
+```
+
+Start Spotify normally. The floating mini-player requires Document Picture-in-Picture support in Spotify. Automatic minimization and compact window sizing use the Windows-only helper. Run `./install-linux.sh uninstall` to remove the theme and select the default appearance.
 
 ## Install on Windows
 
